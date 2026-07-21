@@ -42,6 +42,9 @@ def pytest_configure(config):
     # TODO: we _may_ sometime want to do the isatty/slaveinput/etc checks that
     # pytest-sugar does?
     builtin = config.pluginmanager.getplugin("terminalreporter")
+    # Guard against missing terminal reporter
+    if builtin is None:
+        return
     # Pass the configured, instantiated builtin terminal reporter to our
     # instance so it can refer to e.g. the builtin reporter's configuration
     ours = RelaxedReporter(builtin)
