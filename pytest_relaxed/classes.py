@@ -2,12 +2,10 @@ import inspect
 import logging
 import types
 
-from pytest import Class, Module
-
 # NOTE: don't see any other way to get access to pytest innards besides using
 # the underscored name :(
 from _pytest.python import PyCollector
-
+from pytest import Class, Module
 
 log = logging.getLogger("relaxed")
 
