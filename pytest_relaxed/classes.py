@@ -27,8 +27,15 @@ def istestfunction(obj, name):
         "teardown",
         "teardown_method",
     )
-    # TODO: is this reliable? how about __pytest_wrapped__?
-    is_fixture = hasattr(obj, "_pytestfixturefunction")
+    is_fixture = any(
+        hasattr(obj, name)
+        for name in (
+            # Older pytests (possibly pre 8.4-ish?)
+            "_pytestfixturefunction",
+            # Newer pytests
+            "_fixture_function",
+        )
+    )
     return not (is_hidden_name or is_fixture)
 
 
